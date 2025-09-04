@@ -1,0 +1,36 @@
+\chapter{Scalability and Performance}
+
+\section*{Horizontal scaling characteristics}
+\addcontentsline{toc}{section}{Horizontal scaling characteristics}
+
+    The system scales linearly across all components:
+
+    \begin{table}[h!]
+        \centering
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{llll}
+            \toprule
+            \textbf{Component}      & \textbf{Low Scale}    & \textbf{Medium Scale} & \textbf{High Scale}   \\
+            \midrule
+                Daily Pages         & 1M                    & 10M                   & 100M                  \\
+                Events/Second       & 100K                  & 500K                  & 2M                    \\
+                Crawler Instances   & 5                     & 20                    & 100                   \\
+                Kafka Brokers       & 3                     & 9                     & 27                    \\
+                Processing Workers  & 2                     & 10                    & 50                    \\
+            \bottomrule
+
+        \end{tabular}
+        \caption{Scale estimation}
+    \end{table}
+
+
+\section*{Performance targets}
+\addcontentsline{toc}{section}{Performance targets}
+
+    \begin{outline}
+        \1 \textbf{Data Ingestion}: 500K events/second sustained throughput.
+        \1 \textbf{Processing Latency}: <1 second end-to-end trend detection≥
+        \1 \textbf{Query Response}: <50ms for cached queries, <200ms for complex searches.
+        \1 \textbf{Cache Hit Rate}: 95\% for frequently accessed data.
+        \1 \textbf{System Availability}: 99.9\% uptime (8.76 hours downtime/year).
+    \end{outline}

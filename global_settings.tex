@@ -1,0 +1,102 @@
+\setmainfont{Charter}
+
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+% Remove cyan border around hyperlinks
+\hypersetup{
+    colorlinks   = true, %Colours links instead of ugly boxes
+    urlcolor     = [RGB]{40.0,84.0,197.0}, %Colour for external hyperlinks
+    linkcolor    = [RGB]{40.0,84.0,197.0}, %Colour of internal links
+    citecolor   = red %Colour of citations
+}
+
+% Adjust the spacing here
+\setlength{\parskip}{11pt}    % Space between paragraphs
+
+\linespread{1.38}
+
+\setlist{
+    topsep=2pt,
+    partopsep=2pt,
+    itemsep=2pt,
+    parsep=1.5pt
+}
+
+% Use . instead of * for level 3 bullet and - for level 4
+\renewcommand{\labelitemiii}{\textbullet}
+\renewcommand{\labelitemiv}{\textendash}
+
+% customize table of contents
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}  % tocloft package disables dot leaders by default - enable them for chapters
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} % enable dot leaders for sections
+
+% Set up custom fancy page style
+\fancypagestyle{fancyplain}{
+    \fancyhf{} % clear all header and footer fields
+
+    % Left footer — copyright + All rights reserved
+    \fancyfoot[L]{\fontsize{9pt}{11pt}\selectfont
+        \textcopyright\;2025\ Santhosh Settipalli. All rights reserved.
+    }
+
+    % Right footer — page number
+    \fancyfoot[R]{\fontsize{9pt}{11pt}\selectfont
+        -- \thepage\ --
+    }
+
+    \renewcommand{\headrulewidth}{0pt}
+    % \renewcommand{\footrulewidth}{0pt}          % set \footrulewidth to a positive value to add a horizontal line above the footer
+    \renewcommand{\footrulewidth}{0.1pt}          % set \footrulewidth to a positive value to add a horizontal line above the footer
+}
+
+\makeatletter
+    % For unstarred chapters: reapply fancyplain page style
+    \pretocmd{\@makechapterhead}{\thispagestyle{fancyplain}}{}{}
+
+    % For starred chapters: reapply style AND add to TOC
+    \pretocmd{\@makeschapterhead}{
+        \thispagestyle{fancyplain}
+        \addcontentsline{toc}{chapter}{#1}
+    }{}{}
+\makeatother
+
+% Custom heading style
+\newcommand{\chaptertitle}[1]{
+    \cleardoublepage                                    % It’s recommended to use \cleardoublepage to start the chapter on a new right-hand page, as standard book chapters do.
+    \refstepcounter{chapter}                            % Increment chapter counter and create a reference point
+    \phantomsection                                     % (especially with the hyperref package): Ensures correct hyperlinks from the ToC.
+    \addcontentsline{toc}{chapter}{#1}                  % Adds the chapter title to the ToC at chapter level using the title argument.
+
+    \begin{center}
+        % Horizontal lines and chapter number
+        \vspace{2em}
+        \begin{tikzpicture}
+            \draw[line width=1pt] (0,0) -- (3,0);
+            \node at (3.5,0) {\large \thechapter};
+            \draw[line width=1pt] (4,0) -- (7,0);
+        \end{tikzpicture}
+
+        % Chapter Title in uppercase
+        \vspace{1em}
+        \huge\bfseries{#1}
+        \vspace{2em}
+    \end{center}
+}
+
+% Replace all instances of \chapter{...} with \chaptertitle{...} in your document
+% You can do this manually or define a command to override \chapter
+\let\chapter=\chaptertitle
+
+% Better row height - table
+\renewcommand{\arraystretch}{1.9}                       % Increases height of the row to 1.3 times the default, making content less cramped, vertically
+%\setlength{\extrarowheight}{3pt}                        % With the array package, you can increase the extra height above the natural height, e.g.:
+
+
+% Rename 'Notes' to 'References' - endnotes
+% Redefine the endnote heading as 'References' instead of 'Notes'
+\renewcommand{\notesname}{References}
+
+% Column definitions for better wrapping within table cells
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+%\svgsetup{inkscapelatex=false} % No LaTeX overlay text

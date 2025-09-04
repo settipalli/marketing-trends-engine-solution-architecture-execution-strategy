@@ -1,0 +1,129 @@
+\chapter{Data Model and Entities}
+
+The \textbf{entity relationship model} listed below captures the core business objects and their relationships, supporting both transactional operations and analytical queries through the CQRS pattern.
+
+% ----- TrendEvent -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type} & \textbf{Key} \\
+            \midrule
+            event\_id        & UUID         & PK \\
+            timestamp        & TIMESTAMP    &  \\
+            content\_hash    & VARCHAR(64)  &  \\
+            raw\_content     & TEXT         &  \\
+            source\_id       & UUID         & FK \\
+            metadata\_json   & JSONB        &  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - TrendEvent}
+    \end{table}
+    \vspace{2em}
+
+% ----- ContentSource -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type} & \textbf{Key} \\
+            \midrule
+            source\_id       & UUID          & PK \\
+            source\_name     & VARCHAR(255)  &  \\
+            source\_type     & ENUM          &  \\
+            base\_url        & VARCHAR(255)  &  \\
+            crawl\_frequency & INTEGER       &  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - ContentSource}
+    \end{table}
+    \vspace{2em}
+
+% ----- TrendAnalysis -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type}       & \textbf{Key} \\
+            \midrule
+            analysis\_id       & UUID               & PK \\
+            trend\_category    & VARCHAR(100)       &  \\
+            sentiment\_score   & DECIMAL(3,2)       &  \\
+            virality\_score    & DECIMAL(5,2)       &  \\
+            confidence\_level  & DECIMAL(3,2)       &  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - TrendAnalysis}
+    \end{table}
+    \vspace{2em}
+
+% ----- Campaign -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type} & \textbf{Key} \\
+            \midrule
+            campaign\_id  & UUID     & PK \\
+            user\_id      & UUID     & FK \\
+            trend\_ids    & UUID[]   &  \\
+            status        & ENUM     &  \\
+            created\_at   & TIMESTAMP & \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - Campaign}
+    \end{table}
+    \vspace{2em}
+
+% ----- User -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type} & \textbf{Key} \\
+            \midrule
+            user\_id         & UUID          & PK \\
+            email            & VARCHAR(255)  &  \\
+            account\_type    & ENUM          &  \\
+            preferences\_json & JSONB        &  \\
+            last\_login      & TIMESTAMP     &  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - User}
+    \end{table}
+    \vspace{2em}
+
+% ----- Notification -----
+    \begin{table}[h!]
+    \centering
+    {\fontspec{Fira Code}
+        \rowcolors{2}{gray!10}{white}
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Attribute} & \textbf{Type} & \textbf{Key} \\
+            \midrule
+            notification\_id   & UUID         & PK \\
+            user\_id           & UUID         & FK \\
+            trend\_id          & UUID         & FK \\
+            notification\_type & ENUM         &  \\
+            sent\_at           & TIMESTAMP    &  \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Entity - Notification}
+    \end{table}

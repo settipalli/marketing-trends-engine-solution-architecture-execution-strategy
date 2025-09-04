@@ -1,0 +1,39 @@
+\chapter{Key Architectural Decision}
+
+\section*{Event-Driven Architecture with CQRS}
+\addcontentsline{toc}{section}{Event-Driven Architecture with CQRS}
+
+The system implements Command Query Responsibility Segregation (CQRS) combined with Event Sourcing to achieve optimal read/write performance separation. This pattern enables:
+
+\begin{outline}
+    \1 Independent scaling of read and write operations
+    \1 Complete audit trails for compliance and debugging
+    \1 Eventual consistency across distributed components
+    \1 Replay capabilities for system recovery and analysis
+\end{outline}
+
+
+\section*{Distributed Stream Processing}
+\addcontentsline{toc}{section}{Distributed Stream Processing}
+
+Built on Apache Kafka as the central nervous system, the architecture processes data through multiple stages:
+
+\begin{outline}
+    \1 Raw content ingestion from web crawlers and social media APIs
+    \1 NLP processing pipeline using distributed workers
+    \1 Real-time trend analysis with ML-powered algorithms
+    \1 Event materialization into optimized read models
+\end{outline}
+
+
+\section*{Multi-Layered Caching Strategy}
+\addcontentsline{toc}{section}{Multi-Layered Caching Strategy}
+
+Implements Redis-based caching at multiple levels to achieve sub-100ms query response times:
+
+\begin{outline}
+    \1 API response cache for frequently accessed trends
+    \1 Query result cache for Elasticsearch aggregations
+    \1 Session cache for user preferences and authentication
+    \1 Rate limiting cache for API throttling
+\end{outline}

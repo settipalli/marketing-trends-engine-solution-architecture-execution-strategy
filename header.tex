@@ -1,0 +1,36 @@
+% Custom header
+
+\def \fullname {Santhosh Settipalli}
+\def \place {London, United Kingdom}
+\def \email {sk@settipalli.org}
+\def \linkedin {https://www.linkedin.com/in/settipalli/}
+\def \date {August 18, 2025}
+
+\vspace*{0.25\textheight}
+\begin{center}
+    {\Huge\bfseries MailChimp\textsuperscript{\textregistered}}
+
+    {\Large Marketing Trends Engine}
+
+    {\large\bfseries Solution Architecture and Implementation Plan\\(SAIP)}
+
+%    {(6-Month Roadmap)}
+\end{center}
+
+% Bottom half with author info
+\vspace*{0.1\textheight}
+\begin{center}
+    \begin{tabular}{c}
+        \textbf{\Large \fullname} \\
+        \faPaperPlane\;\href{mailto:\email}{\email} | \faLinkedin\;\href{\linkedin}{@settipalli}\\
+        \place \\
+        \date \\
+    \end{tabular}
+\end{center}
+
+% Temporarily redefine the footnote numbering inside a group to avoid prefixing '0' in the footnote text
+\begingroup
+    \renewcommand{\thefootnote}{}% remove the number
+    \footnotetext{Mailchimp is a registered trademark of Intuit Inc. All other trademarks are the property of their respective owners.}
+    \addtocounter{footnote}{-1}% keep numbering correct for future footnotes
+\endgroup

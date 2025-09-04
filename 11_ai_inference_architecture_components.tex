@@ -1,0 +1,257 @@
+\chapter{AI Inference Architecture Components}
+\label{chapter:ai-inference-architecture-components}
+
+\section*{Client Layer}
+\addcontentsline{toc}{section}{Client Layer}
+
+    \subsection*{Web/Mobile UI}
+        \begin{outline}
+            \1 \textbf{Purpose}: Primary user interface for accessing the Trends Chat Assistant.
+            \1 \textbf{Input}: User queries, interactions, and chat sessions.
+            \1 \textbf{Output}: Formatted responses, insights, and marketing trend analysis.
+            \1 \textbf{Significance}: Provides the entry point for users to interact with AI-powered marketing insights through conversational interfaces.
+        \end{outline}
+
+    \subsection*{User}
+        \begin{outline}
+            \1 \textbf{Purpose}: Represents end users (marketers, business professionals) accessing the system.
+            \1 \textbf{Usage}: Submits natural language queries about marketing trends, campaign performance, and business insights.
+            \1 \textbf{Significance}: Central to the system's user-centric design, driving all downstream processing.
+        \end{outline}
+
+    \subsection*{Telemetry SDK (metrics, traces, feedback)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Comprehensive observability and user feedback collection system.
+            \1 \textbf{Input}: Application metrics, distributed traces, user interactions, and feedback data.
+            \1 \textbf{Output}: Performance metrics, error traces, usage analytics, and user satisfaction data.
+            \1 \textbf{Significance}: Essential for monitoring system health, user experience optimization, and continuous improvement of the AI assistant.
+        \end{outline}
+
+
+\section*{Edge/Security Layer}
+\addcontentsline{toc}{section}{Edge/Security Layer}
+
+    \subsection*{API Gateway/Load Balancer}
+        \begin{outline}
+            \1 \textbf{Purpose}: Unified entry point managing traffic distribution and API orchestration.
+            \1 \textbf{Input}: HTTP/HTTPS requests from clients.
+            \1 \textbf{Output}: Routed requests to appropriate backend services.
+            \1 \textbf{Significance}: Provides single point of control for traffic management, SSL termination, and request routing. Handles load distribution across multiple API Gateway instances for high availability.
+        \end{outline}
+
+    \subsection*{Auth/AuthZ (OIDC, JWT)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Authentication and authorization using industry-standard protocols.
+            \1 \textbf{Input}: User credentials, tokens, and authorization requests.
+            \1 \textbf{Output}: Validated JWT tokens and access permissions.
+            \1 \textbf{Significance}: Implements OAuth 2.0 and OpenID Connect for secure access control, ensuring only authorized users can access sensitive marketing data and AI capabilities.
+        \end{outline}
+
+    \subsection*{Rate Limiter/WAF}
+        \begin{outline}
+            \1 \textbf{Purpose}: Security enforcement and traffic control.
+            \1 \textbf{Input}: Incoming requests with rate and security validation.
+            \1 \textbf{Output}: Allowed/blocked requests based on configured policies.
+            \1 \textbf{Significance}: Protects against DDoS attacks, abuse, and ensures fair resource usage across users. Critical for API quotas and cost management in AI inference scenarios
+        \end{outline}
+
+    \subsection*{PII \& Safety Filter}
+        \begin{outline}
+            \1 \textbf{Purpose}: Data privacy and content safety enforcement.
+            \1 \textbf{Input}: User queries and system responses.
+            \1 \textbf{Output}: Sanitized content with PII removed and safety compliance.
+            \1 \textbf{Significance}: Ensures GDPR/CCPA compliance and prevents exposure of sensitive customer information. Critical for enterprise-grade AI applications handling marketing data
+        \end{outline}
+
+
+\section*{Orchestration and Business Logic Layer}
+\addcontentsline{toc}{section}{Orchestration and Business Logic Layer}
+
+    \subsection*{Chat API/Gateway}
+        \begin{outline}
+            \1 \textbf{Purpose}: Centralized API orchestration for chat functionality.
+            \1 \textbf{Input}: Validated user requests from edge layer.
+            \1 \textbf{Output}: Processed responses coordinated across multiple services.
+            \1 \textbf{Significance}: Acts as the orchestrator for complex AI workflows, implementing the orchestrator pattern for managing multi-step AI operations.
+        \end{outline}
+
+    \subsection*{Session Store (state, history)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Conversational state management and chat history persistence.
+            \1 \textbf{Input}: Chat sessions, conversation context, and user state.
+            \1 \textbf{Output}: Retrieved conversation history and maintained session context.
+            \1 \textbf{Significance}: Enables stateful conversations and contextual responses. Critical for maintaining conversation continuity across multiple interactions in chat-based interfaces
+        \end{outline}
+
+    \subsection*{Prompt Manager (system \& tools)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Centralized prompt management and optimization.
+            \1 \textbf{Input}: System prompts, user queries, and context information.
+            \1 \textbf{Output}: Optimized prompts for various AI models and use cases.
+            \1 \textbf{Significance}: Implements prompt engineering best practices, version control, and A/B testing for prompt optimization. Enables non-technical teams to modify AI behavior without code changes.
+        \end{outline}
+
+    \subsection*{Agent Orchestrator (Router/Planner)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Intelligent request routing and workflow orchestration.
+            \1 \textbf{Input}: User queries and system context.
+            \1 \textbf{Output}: Execution plans and routed requests to appropriate AI services.
+            \1 \textbf{Significance}: Implements agentic AI patterns for complex reasoning workflows. Determines optimal execution paths based on query complexity and available resources.
+        \end{outline}
+
+
+\section*{Retrieval Augmented Generation (RAG) Layer}
+\addcontentsline{toc}{section}{Retrieval Augmented Generation (RAG) Layer}
+
+    \subsection*{Query Rewriter (LLM)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Query understanding and optimization for better retrieval.
+            \1 \textbf{Input}: Raw user queries and conversation context.
+            \1 \textbf{Output}: Reformulated, optimized search queries.
+            \1 \textbf{Significance}: Improves retrieval accuracy by transforming ambiguous user queries into precise search terms. Critical for semantic search effectiveness.
+        \end{outline}
+
+    \subsection*{Vector DB (ANN)}
+        \begin{outline}
+            \1 \textbf{Purpose}: High-performance similarity search for marketing content.
+            \1 \textbf{Input}: Query embeddings and search parameters.
+            \1 \textbf{Output}: Relevant document chunks ranked by semantic similarity.
+            \1 \textbf{Significance}: Enables semantic search beyond keyword matching. Uses Approximate Nearest Neighbor algorithms for fast retrieval from large knowledge bases.
+        \end{outline}
+
+    \subsection*{Embedding Model}
+        \begin{outline}
+            \1 \textbf{Purpose}: Text-to-vector conversion for semantic understanding.
+            \1 \textbf{Input}: Text content (queries, documents, marketing content).
+            \1 \textbf{Output}: High-dimensional vector representations.
+            \1 \textbf{Significance}: Transforms text into mathematical representations that capture semantic meaning. Foundation for similarity search and contextual understanding.
+        \end{outline}
+
+    \subsection*{Keyword Index (BM25)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Traditional keyword-based search for exact matches.
+            \1 \textbf{Input}: Search terms and document corpus.
+            \1 \textbf{Output}: Ranked results based on term frequency and relevance.
+            \1 \textbf{Significance}: Provides complementary search to vector similarity, ensuring both semantic and lexical matching. BM25 is a proven algorithm for text retrieval
+        \end{outline}
+
+    \subsection*{Cross-Encoder Re-ranker}
+        \begin{outline}
+            \1 \textbf{Purpose}: Advanced result ranking using contextual understanding.
+            \1 \textbf{Input}: Query-document pairs and initial search results.
+            \1 \textbf{Output}: Re-ranked results with improved relevance scoring.
+            \1 \textbf{Significance}: Provides final ranking refinement by understanding query-document relationships more deeply than individual embeddings.
+        \end{outline}
+
+    \subsection*{Context Builder (Top-k, dedup, citations)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Response context assembly and citation management.
+            \1 \textbf{Input}: Ranked search results and relevance scores.
+            \1 \textbf{Output}: Structured context with top-k results, deduplicated content, and proper citations.
+            \1 \textbf{Significance}: Ensures response quality through content curation and source attribution. Critical for trustworthy AI responses in business contexts
+        \end{outline}
+
+
+\section*{Inference Layer}
+\addcontentsline{toc}{section}{Inference Layer}
+
+    \subsection*{LLM Inference (Chat/Tool Line)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Large Language Model processing for response generation.
+            \1 \textbf{Input}: Structured prompts with context and user queries.
+            \1 \textbf{Output}: Generated responses, tool calls, and reasoning chains.
+            \1 \textbf{Significance}: Core AI capability for natural language understanding and generation. Handles both conversational responses and tool-based actions
+        \end{outline}
+
+    \subsection*{Tools/Functions (Search, Math, APIs)}
+        \begin{outline}
+            \1 \textbf{Purpose}: External tool integration for enhanced capabilities.
+            \1 \textbf{Input}: Tool invocation requests and parameters.
+            \1 \textbf{Output}: Tool execution results and structured data.
+            \1 \textbf{Significance}: Extends AI capabilities beyond text generation to include mathematical calculations, real-time data access, and API integrations
+        \end{outline}
+
+    \subsection*{Response Cache (KV, embeddings-aware)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Intelligent response caching with semantic awareness.
+            \1 \textbf{Input}: Query embeddings and generated responses.
+            \1 \textbf{Output}: Cached responses for similar queries.
+            \1 \textbf{Significance}: Improves response latency and reduces inference costs. Embeddings-aware caching enables semantic matching for cache hits
+        \end{outline}
+
+    \subsection*{Output Guardrails (PII, Toxicity, Hallucination checks)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Response safety and quality assurance.
+            \1 \textbf{Input}: Generated AI responses.
+            \1 \textbf{Output}: Validated, safe responses or blocked content.
+            \1 \textbf{Significance}: Ensures enterprise-grade safety by preventing harmful, biased, or inaccurate responses. Critical for business applications requiring high reliability
+        \end{outline}
+
+
+\section*{Data and Indexing Layer}
+\addcontentsline{toc}{section}{Data and Indexing Layer}
+
+    \subsection*{Document Store (Blob, PDFs, HTML)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Raw content storage for marketing materials and trend data.
+            \1 \textbf{Input}: Various document formats and marketing content.
+            \1 \textbf{Output}: Structured access to stored documents.
+            \1 \textbf{Significance}: Central repository for all marketing knowledge, trend reports, and business intelligence content.
+        \end{outline}
+
+    \subsection*{ETL/Connectors (S3, GDrive, Web, DBs)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Data ingestion and processing from multiple sources.
+            \1 \textbf{Input}: Data from cloud storage, databases, web scraping, and document repositories.
+            \1 \textbf{Output}: Processed, structured data ready for indexing.
+            \1 \textbf{Significance}: Enables comprehensive data coverage by integrating diverse marketing data sources. ETL processes ensure data quality and consistency
+        \end{outline}
+
+    \subsection*{Chunker + Metadata (semantic splits)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Intelligent document processing and metadata extraction.
+            \1 \textbf{Input}: Raw documents and content.
+            \1 \textbf{Output}: Semantically meaningful chunks with rich metadata.
+            \1 \textbf{Significance}: Optimizes retrieval granularity by creating chunks that maintain semantic coherence. Metadata enrichment improves search accuracy and filtering
+        \end{outline}
+
+    \subsection*{Indexer (Embeddings + BM25)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Dual indexing strategy for comprehensive search capabilities.
+            \1 \textbf{Input}: Processed document chunks and metadata.
+            \1 \textbf{Output}: Vector and keyword indices.
+            \1 \textbf{Significance}: Supports hybrid search combining semantic similarity and keyword matching. Ensures both conceptual and exact match capabilities
+        \end{outline}
+
+    \subsection*{Batch/Streaming Scheduler}
+        \begin{outline}
+            \1 \textbf{Purpose}: Data pipeline orchestration and automated processing.
+            \1 \textbf{Input}: Scheduling configurations and data processing triggers.
+            \1 \textbf{Output}: Automated data updates and index maintenance.
+            \1 \textbf{Significance}: Ensures data freshness and system reliability through automated pipeline execution. Critical for maintaining up-to-date marketing insights
+        \end{outline}
+
+    \subsection*{Embedding Model (offline)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Batch processing for document vectorization.
+            \1 \textbf{Input}: Document batches for processing.
+            \1 \textbf{Output}: Vector embeddings stored in the database.
+            \1 \textbf{Significance}: Offline processing ensures consistent embedding quality and cost optimization through batch operations.
+        \end{outline}
+
+    \subsection*{Vector DB (index)}
+        \begin{outline}
+            \1 \textbf{Purpose}: High-performance vector storage and indexing.
+            \1 \textbf{Input}: Document embeddings and metadata.
+            \1 \textbf{Output}: Optimized vector indices for fast retrieval.
+            \1 \textbf{Significance}: Scalable storage for large marketing content repositories with sub-second search performance.
+        \end{outline}
+
+    \subsection*{Keyword Index (BM25)}
+        \begin{outline}
+            \1 \textbf{Purpose}: Traditional text indexing for keyword-based search.
+            \1 \textbf{Input}: Text content and tokenized documents.
+            \1 \textbf{Output}: Inverted indices for fast keyword lookup.
+            \1 \textbf{Significance}: Complementary search technology ensuring comprehensive content coverage and backward compatibility.
+        \end{outline}
+

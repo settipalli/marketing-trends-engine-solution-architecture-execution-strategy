@@ -1,0 +1,162 @@
+\chapter{Core Components and Technologies}
+\label{chapter:core-components-and-technologies}
+
+\section*{Data ingestion layer}
+\addcontentsline{toc}{section}{Data ingestion layer}
+
+        \textbf{Web crawlers}
+
+            Crawl external websites to gather marketing content, campaign pages, news, and blog articles relevant for trend analysis.
+            Distributed crawling using Scrapy + Kubernetes, handling rate limiting and robots.txt compliance.
+
+        \textbf{Social media API connectors}
+
+            Connects to major social platforms (e.g., Twitter, Instagram, LinkedIn, TikTok) through their public APIs, streaming posts, hashtags, engagement stats for real-time data acquisition.
+
+        \textbf{RSS content processing}
+
+            Ingests data from syndicated feeds, such as RSS, Atom, news sources, and industry blogs to collect structured content relevant to marketing and consumer behavior. Employs HTML parsing, text extraction, duplicate detection using content hashing.
+
+
+\section*{Message queue and event streaming layer}
+\addcontentsline{toc}{section}{Message queue and event streaming layer}
+
+    \textbf{Kafka event streaming}
+
+        Central message queue managing all incoming data streams. Uses Apache Kafka topics and partitions for high-throughput, decoupled ingestion and pipeline distribution, ensuring reliable delivery for downstream processing.
+
+    \textbf{Kafka configuration}
+        \begin{outline}
+            \1 Brokers: 27 nodes at high scale.
+            \1 Partitions: 12 per topic for parallelism.
+            \1 Replication Factor: 3 for fault tolerance.
+            \1 Compression: Snappy for bandwidth optimization.
+            \1 Retention: 7 days for replay capabilities.
+        \end{outline}
+
+
+\section*{AI/ML processing pipeline}
+\addcontentsline{toc}{section}{AI/ML processing pipeline}
+
+    \textbf{NLP processing}
+
+        Performs natural language processing, tokenization, language detection, entity extraction, topic classification, and sentiment scoring on ingested content.
+
+    \textbf{ML trend detection}
+
+        Contains the ML models and algorithms to detect emerging, trending topics, and patterns from structured/unstructured data. Runs complex analytics, time-series, anomaly detection, and virality scoring.
+
+    \textbf{LLM, RAG model pipeline}
+
+        Processes trends, statistics, analytics, and user input to generate recommendations and strategy tailored to context.
+
+    \textbf{Feedback collector}
+
+        Monitors user engagement and interaction history with the GenAI model, tracks success metrics, and collects data for model retraining and continuous improvement.
+
+    \textbf{Sentiment analysis}
+
+        Uses transformer models (e.g., BERT\footnote{BERT stands for Bidirectional Encoder Representations from Transformers. It is a transformer-based machine learning model designed for natural language processing (NLP) tasks. Developed by Google in 2018.}, RoBERTa\footnote{RoBERTa stands for Robustly Optimized BERT Approach. It was introduced by Facebook AI in 2019 as an improvement upon BERT.}) to assess sentiment (positive, negative, neutral), brand affinity, and emotional tone within market conversation data.
+
+
+    % The NLP and sentiment analysis pipeline processes content at scale using:
+
+    % \begin{outline}
+    %     \1 Transformer-based models (BERT/RoBERTa) for sentiment analysis achieving 90\%+ accuracy.
+    %     \1 Topic modeling using advanced algorithms for trend categorization.
+    %     \1 Virality scoring combining engagement metrics and content features.
+    %     \1 Real-time anomaly detection for emerging trends.
+    % \end{outline}
+
+
+\section*{Storage architecture}
+\addcontentsline{toc}{section}{Storage architecture}
+
+    We use a multi-database approach optimized for different access patterns.
+
+    \textbf{PostgreSQL event store}
+
+        Persists all events (content, trend signals, scoring) in a write-optimized, queryable format for audit, replay, compliance, and historical analysis. Suitable for event sourcing and CQRS architectures.
+
+    \textbf{InfluxDB - Time series DB}
+
+        Stores evolving trend metrics and statistics as time-series data (e.g., virality changes, engagement velocities), providing scalable querying over time intervals.
+
+    \textbf{Elasticsearch}
+
+        Acts as the primary search engine for fast, full-text search, aggregation, and filtering of trends, topics, and insights. Powers analytics dashboards and supports advanced queries.
+
+    \textbf{Redis cache}
+
+       High-speed in-memory cache for hot trend data, session information, frequently accessed content, and real-time API responses. Enables sub-second access times.
+
+    \textbf{Feature store}
+
+        Monitors user engagement with GenAI model, tracks success metrics, and provides data for model updates.
+
+    \textbf{Blob storage / Hadoop}
+
+        Raw data ingested from web crawlers, social media API connectors, and RSS/content feeds is offloaded to Blob storage for durable, long-term persistence.
+
+        Inference artifacts—including recommendation outputs, trend analyses, statistical aggregates, analytics, models, and model iteration data are likewise persisted in Blob storage to support downstream processing and model lifecycle management.
+
+\section*{Service layer}
+\addcontentsline{toc}{section}{Service layer}
+
+    \textbf{Trend API}
+
+       Exposes an API endpoint for accessing processed, actionable trend insights (e.g., top marketing trends, industry comparisons) to downstream clients, dashboards, or integrations.
+
+    \textbf{Analytics API}
+
+       Provides advanced analytical capabilities, aggregating metrics, campaign benchmarks, engagement scoring, and complex report generation.
+
+    \textbf{Chat insights API}
+
+        Interfaces with a GenAI Model (OpenAI GPT, Anthropic Claude, Gemini or a proprietary marketing-trends fine-tuned LLM) via a RAG pipeline, orchestrating user queries, and integrating with Trend and Analytics API services to transform and process the raw data, analytics, and context to generate:
+        \begin{outline}[enumerate]
+            \1 Summaries of relevant trends.
+            \1 Content recommendations (subject lines, email copy).
+            \1 Audience segmentation strategies.
+            \1 Visualizations, reports, and actionable steps.
+        \end{outline}
+
+    \textbf{Other considerations}
+        \begin{outline}
+            \1 API Gateway: Kong for routing, authentication, rate limiting and bot blocking using PerimeterX.
+            \1 Notification Service: Multi-channel alerts and webhooks.
+        \end{outline}
+
+
+\section*{User interface layer}
+\addcontentsline{toc}{section}{User interface layer}
+
+    \textbf{Marketer dashboard}
+
+       Main web/mobile interface for end-users and marketers to explore, visualize, and interact with discovered trends, filtering by keyword, region, sentiment, platform, and time.
+
+    \textbf{Mailchimp integration}
+
+       Direct integration bridge enabling marketers to instantly leverage discovered trends in Mailchimp campaign workflows, create content, automate targeting, or trigger smart actions with the insights.
+
+    \textbf{Trends chat assistant (GenAI)}
+
+        Marketers interact with the GenAI chatbot directly in the dashboard through web, mobile, and Mailchimp integrations, and ask questions such as:
+        \begin{outline}[enumerate]
+            \1 What are emerging email marketing trends in retail?
+            \1 Suggest subject lines based on current social sentiment.
+            \1 How should I segment my audience based on last week’s engagement?
+        \end{outline}
+
+
+\section*{Trend intelligence pipeline: end-to-end data journey}
+\addcontentsline{toc}{section}{Trend intelligence pipeline: end-to-end data journey}
+
+    \begin{outline}[enumerate]
+        \1 \textbf{Ingestion}: Distributed crawlers, feeds, and APIs continuously pull in the latest web and social data.
+        \1 \textbf{Messaging}: Raw content is published to Kafka, ensuring reliable queuing, partitioning, and event distribution.
+        \1 \textbf{Processing}: NLP and ML layers transform, enrich, analyze, classify, and detect insights from the data.
+        \1 \textbf{Storage}: Each processing stage outputs to appropriate stores—event logs, time series analytics, search indices, caches—for durability and rapid access.
+        \1 \textbf{Service/API}: APIs extract, aggregate, and expose refined insights.
+        \1 \textbf{UI}: Dashboards and integrations let marketers apply actionable trends directly in their campaigns.
+    \end{outline}

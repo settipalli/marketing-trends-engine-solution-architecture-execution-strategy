@@ -1,0 +1,132 @@
+\chapter{Functional Requirements}
+
+\section*{Data ingestion requirements (FR-1 to FR-5)}
+\addcontentsline{toc}{section}{Data ingestion requirements (FR-1 to FR-5)}
+
+    \subsection*{FR-1: Web Crawling at Scale}
+        \begin{outline}
+            \1 Requirement: System shall crawl 50,000+ websites\supercite{surferblog-numberofpagesinawebsite-2023}\footnote{An average website typically has between 12 and 30 pages. Small business websites often have 5-10 pages. Corporate websites may have 10-50 pages. E-commerce sites usually have many more pages, ranging from 25 to several hundred (or even millions for major retailers) due to individual product listings.} daily with configurable frequency settings.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Successfully crawl and process 50K+ unique domains daily with <5\% failure rate.
+            % \1 Components: Web Crawler Service, Message Queue, Content Normalizer.
+        \end{outline}
+
+    \subsection*{FR-2: Social Media Integration}
+        \begin{outline}
+            \1 Requirement: System shall integrate with social media APIs (Twitter, Instagram, LinkedIn, TikTok) for real-time content extraction.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Real-time data ingestion from all major social platforms with <30s latency.
+            % \1 Components: Social Media Connector, API Rate Limiter, Data Transformer.
+        \end{outline}
+
+    \subsection*{FR-3: RSS Feed Processing}
+        \begin{outline}
+            \1 Requirement: System shall parse and process RSS feeds, news sites, and marketing blogs automatically.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Automatic RSS feed processing with 99\% uptime and content freshness <1 hour.
+            % \1 Components: RSS Feed Processor, Content Parser, Metadata Extractor.
+        \end{outline}
+
+    \subsection*{FR-4: Ethical Crawling Compliance}
+        \begin{outline}
+            \1 Requirement: System shall respect robots.txt files and implement ethical crawling practices with rate limiting.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Zero robots.txt violations and rate limit compliance across all sources.
+            % \1 Components: Crawler Compliance Engine, Robots.txt Parser, Ethics Monitor.
+        \end{outline}
+
+    \subsection*{FR-5: API Rate Limit Handling}
+        \begin{outline}
+            \1 Requirement: System shall handle API rate limits gracefully with exponential backoff and retry mechanisms.
+            \1 Priority: Medium.
+            \1 Acceptance Criteria: Graceful handling of API failures with automatic retry and escalation.
+            % \1 Components: Rate Limiter Service, Circuit Breaker, Retry Handler.
+        \end{outline}
+
+
+\section*{Content processing requirements (FR-6 to FR-8)}
+\addcontentsline{toc}{section}{Content processing requirements (FR-6 to FR-8)}
+
+    \subsection*{FR-6: HTML Parsing \& Text Extraction}
+        \begin{outline}
+            \1 Requirement: System shall perform HTML parsing and clean text extraction from web content.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Clean text extraction with 95\% accuracy for structured and unstructured content.
+        \end{outline}
+
+    \subsection*{FR-7: Duplicate Content Detection}
+        \begin{outline}
+            \1 Requirement: System shall detect and eliminate duplicate content using content hashing algorithms.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Duplicate detection with <0.1\% false positive rate using content fingerprinting.
+        \end{outline}
+
+    \subsection*{FR-8: Metadata Extraction}
+        \begin{outline}
+            \1 Requirement: System shall extract metadata including timestamps, author information, and engagement metrics.
+            \1 Priority: Medium.
+            \1 Acceptance Criteria: Complete metadata extraction including engagement metrics where available.
+        \end{outline}
+
+
+\section*{Trend analysis requirements (FR-8 to FR-11)}
+\addcontentsline{toc}{section}{Trend analysis requirements (FR-8 to FR-11)}
+
+    \subsection*{FR-8: Real-time Sentiment Analysis}
+        \begin{outline}
+            \1 Requirement: System shall perform real-time sentiment analysis with 90\%+ accuracy using NLP models.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Sentiment analysis accuracy >90\% validated against human-labeled datasets.
+            % \1 Components: NLP Processing Pipeline, Sentiment Analysis API, Text Preprocessor.
+        \end{outline}
+
+    \subsection*{FR-9: Virality Scoring}
+        \begin{outline}
+            \1 Requirement: System shall calculate virality scores based on engagement metrics and content features.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Virality score correlation >0.8 with actual viral content performance.
+            % \1 Components: ML Analytics Engine, Feature Engineering, Model Serving.
+        \end{outline}
+
+    \subsection*{FR-10: Trend Detection}
+        \begin{outline}
+            \1 Requirement: System shall detect emerging trends using time-series analysis and anomaly detection.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Trend detection within 5 minutes of emergence with 85\% accuracy.
+            % \1 Components: Trend Detection Service, Time Series Analysis, Anomaly Detection.
+        \end{outline}
+
+    \subsection*{FR-11: Marketing Trend Chat Assistant (GenAI with RAG)}
+        \begin{outline}
+            \1 Requirement: System shall provide an interactive Marketing Trend Chat Assistant powered by a Large Language Model (LLM) and Retrieval-Augmented Generation (RAG) pipeline to answer user queries using up-to-date ingested trend data.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Chat assistant provides accurate, source-backed responses with <2 seconds latency for cached queries and <5 seconds for RAG-based retrieval.
+            % \1 Components: Vector Database, Document Chunking Service, Embedding Generator, LLM Service, RAG Orchestrator, Contextual Response Formatter.
+        \end{outline}
+
+
+\section*{API and integration requirements (FR-12 to FR-14)}
+\addcontentsline{toc}{section}{API \& integration requirements (FR-12 to FR-14)}
+
+    \subsection*{FR-12: RESTful API Services}
+        \begin{outline}
+            \1 Requirement: System shall provide RESTful APIs for trend data access with proper versioning.
+            \1 Priority: High.
+            \1 Acceptance Criteria: API response time <100ms for 95\% of requests with proper error handling.
+            % \1 Components: API Gateway, Authentication Service, Request Router.
+        \end{outline}
+
+    \subsection*{FR-13: Real-time Data Streaming}
+        \begin{outline}
+            \1 Requirement: System shall support real-time data streaming via WebSocket connections.
+            \1 Priority: High.
+            \1 Acceptance Criteria: WebSocket connections supporting 10K+ concurrent users with real-time updates.
+            % \1 Components: WebSocket Service, Connection Manager, Event Broadcaster.
+        \end{outline}
+
+    \subsection*{FR-14: MailChimp Platform Integration}
+        \begin{outline}
+            \1 Requirement: System shall integrate seamlessly with MailChimp platform for campaign creation.
+            \1 Priority: High.
+            \1 Acceptance Criteria: Seamless MailChimp integration with one-click campaign creation.
+        \end{outline}

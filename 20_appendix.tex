@@ -1,0 +1,190 @@
+\chapter{Appendix}
+
+\section*{Why do we need a session cache when using JWT?}
+\addcontentsline{toc}{section}{Why do we need a session cache when using JWT?}
+
+Our MailChimp Marketing Trends Engine system uses JWT (JSON Web Token) for authentication to provide a stateless, secure mechanism for user identity verification and authorization that scales well without server-side session storage.
+
+However, a session cache (Redis) is still be used alongside JWT for several practical reasons:
+
+\begin{outline}[enumerate]
+    \1 \textbf{Token Revocation and Blacklisting}: JWTs are inherently stateless, so once issued, they remain valid until expiration. To support revocation (user logout or compromised tokens), the system keeps a session cache of tokens or blacklist entries to invalidate tokens early.
+    \1 \textbf{Session Metadata and User Context}: Although JWT carries identity claims, additional user-specific session data (preferences, rate limits, or authorization scopes) might be cached for performance and easy access without querying databases repeatedly.
+    \1 \textbf{Refresh Token and Session Management}: While JWT handles access tokens, refresh tokens and session lifecycle management (token renewal, session expiry) may be tracked in the session cache.
+    \1 \textbf{Rate Limiting and Throttling}: Session cache can be used effectively for storing counters and metadata related to API request limits on a per-user/session basis.
+\end{outline}
+
+
+In OAuth2 and API authentication, a common pattern is to use OAuth bearer tokens (similar to JWTs) while managing session state or token revocation through Redis or similar caching layers for performance and control.
+
+This hybrid approach leverages the scalability of JWT while retaining control and flexibility offered by session caching mechanisms.
+
+\clearpage
+\section*{Why use Kubernetes?}
+\addcontentsline{toc}{section}{Why use Kubernetes?}
+
+Kubernetes is one of the powerful platforms for orchestration and management of containerized applications.
+
+\subsection*{Pros of using Kubernetes}
+
+    \textbf{Scalability}
+
+        Automatically scales applications up or down to handle traffic spikes or reduce resource waste. Suitable for large, complex, or rapidly growing deployments.
+
+
+    \textbf{High availability and stability}
+
+        Provides mechanisms for self-healing, load balancing, and automated failover to ensure continuous operation and minimize downtime.
+
+
+    \textbf{Portability and multi-cloud capability}
+
+        Can run on-premises, public cloud, or hybrid environments, with support for various container runtimes. Enables seamless migration between environments and
+        avoids vendor lock-in.
+
+    \textbf{Resource efficiency}
+
+        Intelligently distributes containers across cluster nodes for optimal usage of computing resources, improving efficiency and reducing waste.
+
+
+    \textbf{Easy rolling updates and rollbacks}
+
+        Supports automated deployments with minimal disruption, allowing us to update applications or rollback changes easily.
+
+
+    \textbf{Declarative configuration and automation}
+
+        Uses YAML-based configuration, making deployments predictable and automatable.
+
+
+    \textbf{Large ecosystem and community support}
+
+        Backed by a vast open-source community, major cloud providers, and integration with numerous tools, extensions, and managed services.
+
+
+\subsection*{Cons of using Kubernetes}
+
+    \textbf{Steep learning curve and complexity}
+
+        Requires significant expertise to learn and operate, which can be daunting for teams new to container orchestration and distributed systems.
+
+
+    \textbf{Resource intensive}
+
+        Demands considerable system resources and infrastructure, leading to higher operating costs, especially for small-scale or lightweight applications.
+
+
+    \textbf{Operational overhead}
+
+        Frequent updates, complex configuration, and the need for routine maintenance add to long-term management effort.
+
+
+    \textbf{Overkill for small or simple projects}
+
+        For smaller applications or teams, the overhead and complexity may not justify the benefits, making simpler solutions preferable.
+
+
+    \textbf{Need for skilled talent}
+
+        Successful management of Kubernetes requires specialized DevOps skills, which are in high demand and can be costly.
+
+
+    \textbf{Performance overhead}
+
+        May introduce CPU and memory overhead, particularly in large deployments, due to its abstraction layers.
+
+
+    \textbf{Security and infrastructure challenges}
+
+        Setting up and maintaining secure, highly available clusters is non-trivial, often requiring external tools and ongoing expertise.
+
+
+\clearpage
+\section*{Why use InfluxDB for time series data instead of other solutions?}
+\addcontentsline{toc}{section}{Why use InfluxDB for time series data instead of other solutions?}
+
+InfluxDB is a purpose-built time series database that offers several technical advantages for storing, ingesting, and analyzing time series data compared to general-purpose or other time series solutions.
+
+\subsection*{Key Reasons to Use InfluxDB}
+
+    \textbf{Optimized for high write throughput and real-time ingestion}
+
+        InfluxDB is designed to efficiently handle massive amounts of time-stamped data, supporting high ingestion rates (thousands to millions of points per second) that typical relational or document-oriented databases cannot manage easily.
+
+    \textbf{Purpose-built data model}
+
+        Its schema uses measurements, tags (indexed key-value pairs), fields, and precise timestamps (up to nanoseconds), enabling fast lookups and flexible metadata encoding. Unlike other TSDBs, it supports multiple data types (int, float, bool, string) and unlimited tags/fields per measurement.
+
+    \textbf{Schemaless and flexible ingestion}
+
+        You don’t need to predefine schemas before ingesting data; the schema is inferred from tag/field usage, allowing rapid prototyping and integration.
+
+    \textbf{Efficient storage engine}
+
+        InfluxDB uses columnar storage and time-structured merge trees (TSM/TSI), which allow for rapid aggregation and efficient disk usage for time-series workloads. Compression is variable, suiting different storage needs.
+
+    \textbf{Advanced querying}
+
+        It offers powerful query languages: InfluxQL (SQL-like) and Flux (functional, now being phased out in v3), both supporting aggregation, transformations, and analytics directly on time-series data.
+
+    \textbf{Scalability and enterprise features}
+
+        InfluxDB supports sharding and clustering, enabling horizontal scaling for large workloads. Organizations can distribute queries and data across nodes for improved performance as data volumes grow.
+
+
+    \textbf{Community and tool integration}
+
+        InfluxDB supports integrations with popular monitoring and visualization tools like Grafana, and its large community means strong documentation, plugins, and support resources.
+
+
+\clearpage
+\section*{Why use Kong API Gateway instead of AWS API Gateway?}
+\addcontentsline{toc}{section}{Why use Kong API Gateway instead of AWS API Gateway?}
+
+Using Kong API Gateway instead of AWS API Gateway is a strategic choice driven by requirements such as deployment flexibility, customization, and multi-cloud/hybrid support.
+
+    \subsection*{Deployment flexibility}
+
+        Kong can be deployed anywhere, on-premises, on any cloud (AWS, GCP, Azure), as a container, VM, or Kubernetes pod. This makes it ideal for hybrid, multi-cloud, or on-premises environments.
+
+        AWS API Gateway is fully managed and locked into AWS infrastructure; it is perfect for AWS-centric serverless or cloud-native architectures but not suitable for multi-cloud/hybrid needs.
+
+
+    \subsection*{Customization and extensibility}
+
+        Kong has an extensive plugin architecture. We can write custom plugins (Lua, Go, JavaScript, Python in Enterprise) for authentication, rate limiting, logging, transforms, security, and integrate with almost any external service. It’s highly extensible for enterprise environments.
+
+        AWS API Gateway provides some customizations but is limited to AWS-supported integrations and features. It is streamlined for quick setups but much less flexible for advanced use cases or integrations outside AWS.
+
+
+    \subsection*{Multi-cloud and hybrid support}
+
+        Kong supports distributed, multi-cloud, and hybrid deployments, with federated control planes and smart DNS routing for latency optimization globally. Great for organizations with distributed teams, legal/regulatory data location requirements, or disaster recovery needs.
+
+        AWS API Gateway is single-cloud and AWS-only, which may lead to vendor lock-in.
+
+
+    \subsection*{Open source and cost control}
+
+        Kong offers a free open-source version. Enterprises can self-host and optimize infrastructure costs. Kong Enterprise adds advanced features and support, but cost is predictable.
+
+        AWS API Gateway is consumption/pricing-model based (pay per request, data transfer, etc.) and can become expensive at scale, especially for bursty traffic patterns.
+
+
+    \subsection*{Developer experience}
+
+        Kong provides a highly customizable developer portal, extensive documentation, and granular RBAC for multi-tenancy/federated models, supporting self-serve team isolation and management.
+
+        AWS API Gateway integrates tightly with AWS IAM for access control and CloudWatch for monitoring, but is less flexible outside AWS.
+
+
+    \subsection*{Service mesh integration}
+
+        Kong provides seamless integration with Kubernetes and Kong Mesh (based on Kuma), supporting modern service mesh patterns for both north-south and east-west traffic management. Kong can handle API gateway and service mesh in one unified platform.
+
+        AWS API Gateway’s service mesh equivalent (App Mesh) has been deprecated, weakening its position for service-to-service traffic management in modern architectures.
+
+
+    \subsection*{Enterprise features}
+
+        Both offer strong SLAs and compliance (e.g., SOC 2), but Kong’s architecture allows us to create isolated control planes per team, department, or environment, which is beneficial in case of federated enterprises.

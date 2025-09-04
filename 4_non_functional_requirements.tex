@@ -1,0 +1,123 @@
+\chapter{Non-functional Requirements}
+
+
+\section*{Performance Requirements (NFR-1 to NFR-5)}
+\addcontentsline{toc}{section}{Performance Requirements (NFR-1 to NFR-5)}
+
+\subsection*{NFR-1: Event Processing Throughput}
+    \begin{outline}
+        \1 Requirement: System shall process 500,000 events per second during peak load conditions.
+        \1 Priority: High.
+        \1 Target Value: 500K events/sec.
+        \1 Measurement: Events processed per second during 1-hour sustained load test.
+        % \1 Components: Kafka Event Streaming, Event Store, Processing Workers.
+    \end{outline}
+
+\subsection*{NFR-2: API Response Time}
+    \begin{outline}
+        \1 Requirement: API response time shall be less than 100ms for 95\% of requests (P95).
+        \1 Priority: High.
+        \1 Target Value: <100ms P95.
+        \1 Measurement: P95 response time measured over 24-hour period with realistic load.
+        % \1 Components: Redis Cache Layer, In-Memory Store, Session Manager.
+    \end{outline}
+
+
+\section*{Scalability Requirements (NFR-6 to NFR-10)}
+\addcontentsline{toc}{section}{Scalability Requirements (NFR-6 to NFR-10)}
+
+\subsection*{NFR-6: Horizontal Scaling}
+    \begin{outline}
+        \1 Requirement: System shall horizontally scale to handle 100M pages crawled daily.
+        \1 Priority: High.
+        \1 Target Value: 100M pages/day.
+        \1 Measurement: Successful processing of 100M page crawl simulation.
+        % \1 Components: Kubernetes Orchestration, Auto-scaler, Resource Monitor.
+    \end{outline}
+
+\subsection*{NFR-7: Database Scaling}
+    \begin{outline}
+        \1 Requirement: Database shall support read replicas and sharding for performance scaling.
+        \1 Priority: High.
+        \1 Target Value: 10x scale factor.
+        \1 Measurement: Query performance at 10x normal load with database scaling.
+    \end{outline}
+
+
+\section*{Reliability Requirements (NFR-11 to NFR-15)}
+\addcontentsline{toc}{section}{Reliability Requirements (NFR-11 to NFR-15)}
+
+\subsection*{NFR-11: System Availability}
+    \begin{outline}
+        \1 Requirement: System availability shall be 99.9\% (maximum 8.76 hours downtime per year).
+        \1 Priority: Critical.
+        \1 Target Value: 99.9\%.
+        \1 Measurement: Uptime percentage calculated monthly with planned maintenance excluded.
+        % \1 Components: Load Balancer, Health Checker, Failover Manager.
+    \end{outline}
+
+\subsection*{NFR-12: Mean Time To Recovery}
+    \begin{outline}
+        \1 Requirement: Mean Time To Recovery (MTTR) shall be less than 30 minutes for critical failures.
+        \1 Priority: High.
+        \1 Target Value: <30 minutes.
+        \1 Measurement: Time from failure detection to service restoration.
+    \end{outline}
+
+\subsection*{NFR-13: Data Durability}
+    \begin{outline}
+        \1 Requirement: Data durability shall be 99.999999999\% (11 nines) for stored content.
+        \1 Priority: Critical.
+        \1 Target Value: 99.999999999\%.
+        \1 Measurement: Data loss incidents measured annually with impact assessment.
+    \end{outline}
+
+
+\section*{Security Requirements (NFR-16 to NFR-20)}
+\addcontentsline{toc}{section}{Security Requirements (NFR-16 to NFR-20)}
+
+\subsection*{NFR-16: Data Encryption at Rest}
+    \begin{outline}
+        \1 Requirement: All data shall be encrypted at rest using AES-256 encryption.
+        \1 Priority: Critical.
+        \1 Target Value: AES-256.
+        \1 Measurement: Encryption validation through security audits and penetration testing.
+        % \1 Components: Encryption Service, Key Management, Certificate Authority.
+    \end{outline}
+
+\subsection*{NFR-17: Data Encryption in Transit}
+    \begin{outline}
+
+        \1 Requirement: All communications shall use TLS 1.3 or higher for data in transit.
+        \1 Priority: Critical.
+        \1 Target Value: TLS 1.3+.
+        \1 Measurement: TLS protocol compliance verified through SSL/TLS testing tools.
+    \end{outline}
+
+\subsection*{NFR-18: Authentication Token Management}
+    \begin{outline}
+        \1 Requirement: Authentication tokens shall expire within 24 hours with refresh capability.
+        \1 Priority: High.
+        \1 Target Value: 24 hours.
+        \1 Measurement: Token lifecycle management tested through automated security scans.
+    \end{outline}
+
+
+\section*{Compliance Requirements (NFR-24 to NFR-25)}
+\addcontentsline{toc}{section}{Compliance Requirements (NFR-24 to NFR-25)}
+
+\subsection*{NFR-24: Privacy Regulation Compliance}
+    \begin{outline}
+        \1 Requirement: System shall comply with GDPR and CCPA data privacy regulations.
+        \1 Priority: Critical.
+        \1 Target Value: 100\% compliance.
+        \1 Measurement: Privacy compliance verified through regular legal and technical audits.
+    \end{outline}
+
+\subsection*{NFR-25: Data Retention Automation}
+    \begin{outline}
+        \1 Requirement: Data retention policies shall be automatically enforced per regulatory requirements.
+        \1 Priority: Critical.
+        \1 Target Value: 100\% automated.
+        \1 Measurement: Data retention automation tested through lifecycle management validation.
+    \end{outline}

@@ -1,0 +1,47 @@
+\input{include}
+\input{global_settings}
+
+\addbibresource{references.bib}
+
+\begin{document}
+    \pagestyle{empty}   % do not show page numbers on the page until \pagestyle{plain}
+    \input{header}
+    \clearpage
+
+    \addtocontents{toc}{\protect\thispagestyle{empty}}  % special requirement to hide page number on the first page of table of contents because table of contents has implicit \thispagestyle{plain} in its code
+    \tableofcontents
+    \clearpage
+
+    \pagestyle{fancyplain}   % restore page numbers
+    \pagenumbering{arabic}  % restart numbering
+
+    % start page numbering from first chapter
+    \setcounter{page}{1}    % set to page 1
+
+    \input{1_executive_summary.tex}
+    \input{2_business_context_goals.tex}
+    \input{3_functional_requirements.tex}
+    \input{4_non_functional_requirements.tex}
+    \input{5_key_architectural_decisions.tex}
+    \input{6_architecture_diagram.tex}
+    \input{7_core_components_technologies.tex}
+    \input{8_technology_stack_summary.tex}
+    \input{9_advanced_features_ai_integration.tex}
+    \input{10_llm_inference_rag_pipeline_architecture.tex}
+    \input{11_ai_inference_architecture_components.tex}
+    \input{12_scalability_performance.tex}
+    \input{13_data_model_entites.tex}
+    \input{14_implementation_roadmap.tex}
+    \input{15_cost_analysis_budget_planning.tex}
+    \input{16_security_compliance.tex}
+    \input{17_monitoring_operations.tex}
+    \input{18_use_case_implementation.tex}
+    \input{19_conclusion.tex}
+    \input{20_appendix.tex}
+
+    \chapter{References}
+    \printbibliography[heading=none]
+
+    \vspace{2em}
+    \centerline{\texttt{- - o - -}}
+\end{document}
